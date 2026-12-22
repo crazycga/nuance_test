@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>My first persona</title>
+    <!-- Lets page.js import the JS SDK straight from a CDN, with no build step. -->
+    <script type="importmap">
+      { "imports": { "@nuancelabs/js-sdk": "https://esm.sh/@nuancelabs/js-sdk@0.44.0" } }
+    </script>
+  </head>
+  <body>
+    <video id="avatar-video" autoplay playsinline width="480"></video>
+    <audio id="avatar-audio" autoplay></audio>
+    <p>
+      <button type="button" id="start">Start</button>
+      <button type="button" id="hang-up">Hang up</button>
+    </p>
+    <pre id="transcript"></pre>
+    <script type="module" src="/page.js"></script>
+  </body>
+</html>
