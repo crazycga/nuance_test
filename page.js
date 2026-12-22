@@ -12,6 +12,9 @@ const audio = /** @type {HTMLAudioElement} */ (
 const transcript = /** @type {HTMLElement} */ (
   document.querySelector("#transcript")
 );
+const actions = /** @type {HTMLElement} */ (
+  document.querySelector("#actions")
+);
 
 const conversation = createNuanceConversation({
   // Asks your server (server.mjs) for a session token each time a
@@ -46,6 +49,48 @@ conversation.onInterfaceEvent((event) => {
   if (event.type === "session.output_transcript.delta") {
     transcript.textContent += String(event.delta);
   }
+});
+
+/**
+ * Shows something a tool wants the user to see. It comes from our server and
+ * never passes through Nuance. Today the only kind is a link (escalation).
+ * @param {{ type?: string, label?: string, url?: string } | undefined} display
+ */
+function show(display) {
+  if (display?.type !== "link" || !display.url) return;
+  const link = document.createElement("a");
+  link.href = display.url;
+  link.textContent = display.label ?? display.url;
+  link.target = "_blank";
+  link.rel = "noopener";
+  actions.replaceChildren(link);
+}
+
+// The persona's tool calls arrive here. Our server runs them (docs search,
+// escalation) and the answer goes back to Nuance. Every call needs an answer
+// or the persona keeps waiting.
+conversation.onToolCall(async (call) => {
+  const args = call.arguments ?? {};
+  // Shown so you can see what the persona looked up.
+  transcript.textContent += `\n[${call.name} ${JSON.stringify(args)}]\n`;
+  let output;
+  try {
+    const response = await fetch("/api/tool-call", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: call.name, arguments: args }),
+    });
+    if (response.ok) {
+      const result = await response.json();
+      output = result.output;
+      show(result.display);
+    } else {
+      output = { error: { message: `${call.name} failed: ${response.status}` } };
+    }
+  } catch (error) {
+    output = { error: { message: `${call.name} didn't answer` } };
+  }
+  await conversation.sendToolResult(call.callId, output);
 });
 
 // Browsers play sound only after a click, so start from the button.
