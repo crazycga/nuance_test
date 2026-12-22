@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "product-docs": {
+      "command": "node",
+      "args": ["docs-mcp/server.mjs"],
+      "env": { "DOCS_SOURCE": "${DOCS_SOURCE:-docs-source/llms-full.txt}" }
+    }
+  }
+}

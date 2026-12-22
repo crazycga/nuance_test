@@ -1,0 +1,24 @@
+# Getting started
+Source: https://example.test/docs/getting-started
+
+Create an account, then add your first site from the dashboard.
+
+## Automation schedules
+
+Open Settings > Automation and choose Add schedule. A schedule turns devices on and off at set times.
+
+```bash
+# not a heading: shell comment
+devicectl schedule list
+```
+
+# Devices
+Source: https://example.test/docs/devices
+
+## Wiring a device
+
+Connect the device to terminal block A. Call support at (555) 234-5678 if the status light stays red.
+
+## Firmware updates
+
+Devices update overnight. Version 2026-12-01 fixed the reconnect bug.

@@ -424,3 +424,6 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# nuance_test: your own documentation (the default DOCS_SOURCE location) stays out of the repo, like .env.
+docs-source/
