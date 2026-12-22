@@ -2,6 +2,8 @@
 Exploratory test of the Nuance Labs avatar API, run locally: a support persona that answers from your product's
 documentation and can hand the user off to a person. Everything specific to your product lives in `.env`.
 
+This project was a collaborative effort between a software developer and Anthropic's Claude.  All code has been human-reviewed.
+
 ## How it fits together
 
 ```
